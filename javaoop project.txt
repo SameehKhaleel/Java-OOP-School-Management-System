@@ -1,0 +1,117 @@
+interface Payable {
+    double calculatePay();
+}
+
+class Address {
+    String city;
+    String street;
+
+    public Address(String city, String street) {
+        this.city = city;
+        this.street = street;
+    }
+
+    public String getAddress() {
+        return street + ", " + city;
+    }
+}
+
+class Course {
+    String courseName;
+
+    public Course(String courseName) {
+        this.courseName = courseName;
+    }
+}
+
+class Person {
+    String name;
+    int age;
+    Address address;
+
+    public Person(String name, int age, Address address) {
+        this.name = name;
+        this.age = age;
+        this.address = address;
+    }
+
+    public void displayInfo() {
+        System.out.println("Name: " + name);
+        System.out.println("Age: " + age);
+
+        if (address != null) {
+            System.out.println("Address: " + address.getAddress());
+        }
+    }
+}
+
+class Student extends Person {
+    String studentId;
+    Course course;
+
+    public Student(String name, int age, Address address, String studentId, Course course) {
+        super(name, age, address);
+        this.studentId = studentId;
+        this.course = course;
+    }
+
+    @Override
+    public void displayInfo() {
+        System.out.println("Name: " + name);
+        System.out.println("Age: " + age);
+        System.out.println("Student ID: " + studentId);
+
+        if (address != null) {
+            System.out.println("Address: " + address.getAddress());
+        }
+
+        if (course != null) {
+            System.out.println("Course: " + course.courseName);
+        }
+    }
+}
+
+class Teacher extends Person implements Payable {
+    String subject;
+    double monthlyPay;
+
+    public Teacher(String name, int age, Address address, String subject, double monthlyPay) {
+        super(name, age, address);
+        this.subject = subject;
+        this.monthlyPay = monthlyPay;
+    }
+
+    @Override
+    public double calculatePay() {
+        return monthlyPay;
+    }
+
+    @Override
+    public void displayInfo() {
+        System.out.println("Name: " + name);
+        System.out.println("Age: " + age);
+        System.out.println("Subject: " + subject);
+        System.out.println("Monthly Pay: " + calculatePay());
+
+        if (address != null) {
+            System.out.println("Address: " + address.getAddress());
+        }
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        Address a1 = new Address("Main Street ", "Lahore");
+        Address a2 = new Address("Park Road", "Islamabad");
+
+        Course c1 = new Course("Computer Science");
+
+        Student s = new Student("Ali", 16, a1, "S101", c1);
+        Teacher t = new Teacher("Yasmeen", 30, a2, "Mathematics", 50000);
+
+        s.displayInfo();
+        System.out.println();
+        t.displayInfo();
+    }
+}
